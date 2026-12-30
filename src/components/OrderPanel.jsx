@@ -1,6 +1,7 @@
 import React, { lazy, Suspense } from 'react';
 import { ShoppingBag, Store, Bike, MapPin, MessageCircle } from 'lucide-react';
 import { catalog, deliveryFee, money, subtotal, total, unitPrice } from '../lib/order.js';
+import { buildWhatsappMessage } from '../lib/whatsappMessage.js';
 
 const DeliveryMap = lazy(() => import('./DeliveryMap.jsx'));
 export default function OrderPanel({ cart, changeQuantity, mode, setMode, payment, setPayment, location, setLocation, quote, quoting, quoteError, retryQuote }) {
@@ -9,7 +10,9 @@ export default function OrderPanel({ cart, changeQuantity, mode, setMode, paymen
   const shipping = mode === 'Delivery' ? (quote?.deliveryFee ?? fee) : 0;
   const amount = quote?.total ?? total(cart, mode, location);
   const whatsappUrl = quote?.whatsapp
-    ? `https://wa.me/${quote.whatsapp}?text=${encodeURIComponent(quote.message)}` : null;
+    ? `https://api.whatsapp.com/send?phone=${quote.whatsapp}&text=${encodeURIComponent(
+      buildWhatsappMessage({ cart, quote, mode, payment, location }))}`
+    : null;
   return <div className="order-panel">
     <div className="order-heading"><span className="order-symbol"><ShoppingBag size={21} /></span>
       <h2>Tu pedido</h2><span className="item-count">{count}</span></div>
@@ -31,9 +34,16 @@ export default function OrderPanel({ cart, changeQuantity, mode, setMode, paymen
     {mode === 'Delivery' ? <><Suspense fallback={<p>Cargando mapa…</p>}><DeliveryMap onLocation={setLocation} location={location} /></Suspense>
       {location && <p className="coordinates">Ubicación seleccionada: {location.map(n => n.toFixed(5)).join(', ')}</p>}
       <p className="pending-note">{fee === null ? (location ? 'Fuera de la zona de envío.' : 'Selecciona tu ubicación para calcular el envío.') : `Envío en Calabozo: ${money(fee)}.`}</p></>
-      : <div className="pickup-note"><MapPin size={17} /><div><strong>Retira en nuestro local</strong><p>{catalog.business.address}</p></div></div>}
-    <div className="order-totals"><div><span>Subtotal</span><span>{money(quote?.subtotal ?? subtotal(cart))}</span></div>
-      <div><span>{mode === 'Delivery' ? 'Costo de delivery' : 'Retiro'}</span><span>{shipping === null ? 'Pendiente' : mode === 'Delivery' ? money(shipping) : 'Gratis'}</span></div>
+      : <div className="pickup-note"><MapPin size={17} />
+        <div><strong>Retira en nuestro local</strong>
+          <p>{catalog.business.address}</p></div></div>}
+    <div className="order-totals">
+      <div><span>Subtotal</span>
+        <span>{money(quote?.subtotal ?? subtotal(cart))}</span>
+      </div>
+      <div>
+        <span>{mode === 'Delivery' ? 'Costo de delivery' : 'Retiro'}</span>
+        <span>{shipping === null ? 'Pendiente' : mode === 'Delivery' ? money(shipping) : 'Gratis'}</span></div>
       <div className="total-line"><strong>Total</strong><strong>{shipping === null ? 'Pendiente' : money(amount)}</strong></div></div>
     <p className="pending-note">{quote?.localTotal != null
       ? `${quote.localTotal.toFixed(2)} ${quote.currency} · Tasa ${quote.rate} por USD`
