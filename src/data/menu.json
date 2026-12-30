@@ -1,0 +1,164 @@
+{
+  "business": {
+    "name": "tugrill",
+    "address": "Av. 23 de Enero, Calabozo, Guárico",
+    "coordinates": [
+      8.9319,
+      -67.4178
+    ],
+    "deliveryFee": 1.5,
+    "whatsapp": "584243311814"
+  },
+  "payments": [
+    "Efectivo",
+    "Pago móvil",
+    "Transferencia"
+  ],
+  "exclusions": [
+    "Sin cebolla",
+    "Sin salsas"
+  ],
+  "products": [
+    {
+      "id": "burger",
+      "name": "La Doble Grill",
+      "description": "Doble carne a la parrilla, cheddar, tocineta y nuestra salsa especial.",
+      "price": 8.5,
+      "category": "Hamburguesas",
+      "course": "Principales",
+      "image": null,
+      "badge": "La favorita",
+      "popularity": 100,
+      "icon": "🍔"
+    },
+    {
+      "id": "hotdog",
+      "name": "Perro Full",
+      "description": "Salchicha, papitas crujientes, cebolla y un toque de nuestras salsas.",
+      "price": 4.5,
+      "category": "Perros calientes",
+      "course": "Principales",
+      "image": null,
+      "badge": "Un clásico",
+      "popularity": 90,
+      "icon": "🌭"
+    },
+    {
+      "id": "pizza",
+      "name": "Pizza Pepperoni",
+      "description": "Masa artesanal, mozzarella fundida y abundante pepperoni.",
+      "price": 10,
+      "category": "Pizzas",
+      "course": "Principales",
+      "image": null,
+      "popularity": 80,
+      "icon": "🍕"
+    },
+    {
+      "id": "fries",
+      "name": "Papas de la Casa",
+      "description": "Doraditas, crujientes y recién hechas. El acompañante perfecto.",
+      "price": 3,
+      "category": "Acompañantes",
+      "course": "Entradas",
+      "image": null,
+      "popularity": 70,
+      "icon": "🍟"
+    },
+    {
+      "id": "tequenos",
+      "name": "Tequeños (6 unidades)",
+      "description": "Crujientes por fuera, llenos de queso por dentro. Con salsa de ajo.",
+      "price": 4,
+      "category": "Acompañantes",
+      "course": "Entradas",
+      "image": null,
+      "badge": "Para compartir",
+      "popularity": 65,
+      "icon": "🧀"
+    },
+    {
+      "id": "sundae",
+      "name": "Sundae de Chocolate",
+      "description": "Helado cremoso, chocolate y crema. Un final bien dulce.",
+      "price": 3.5,
+      "category": "Postres",
+      "course": "Bebidas y postres",
+      "image": null,
+      "popularity": 60,
+      "icon": "🍨"
+    },
+    {
+      "id": "cola",
+      "name": "Refresco bien frío",
+      "description": "Un vaso de refresco con hielo para acompañar tu favorito.",
+      "price": 1.5,
+      "category": "Bebidas",
+      "course": "Bebidas y postres",
+      "image": null,
+      "popularity": 50,
+      "icon": "🥤"
+    },
+    {
+      "id": "juice",
+      "name": "Jugo de Naranja",
+      "description": "Naranja natural, recién exprimida y muy refrescante.",
+      "price": 2.5,
+      "category": "Bebidas",
+      "course": "Bebidas y postres",
+      "image": null,
+      "popularity": 45,
+      "icon": "🍊"
+    }
+  ],
+  "sizes": [
+    {
+      "name": "Pequeño",
+      "price": 0
+    },
+    {
+      "name": "Mediano",
+      "price": 1.5
+    },
+    {
+      "name": "Grande",
+      "price": 2.5
+    }
+  ],
+  "sauces": [
+    {
+      "name": "BBQ",
+      "price": 0.5
+    },
+    {
+      "name": "Picante",
+      "price": 0.5
+    },
+    {
+      "name": "Ajo",
+      "price": 0.5
+    },
+    {
+      "name": "Mostaza y miel",
+      "price": 0.75
+    }
+  ],
+  "extras": [
+    {
+      "name": "Extra queso",
+      "price": 1
+    },
+    {
+      "name": "Tocineta",
+      "price": 1.5
+    },
+    {
+      "name": "Carne adicional",
+      "price": 2
+    },
+    {
+      "name": "Topping de chocolate",
+      "price": 0.75
+    }
+  ]
+}
