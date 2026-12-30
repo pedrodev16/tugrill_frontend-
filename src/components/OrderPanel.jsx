@@ -60,4 +60,5 @@ export default function OrderPanel({ cart, changeQuantity, mode, setMode, paymen
     {mode === 'Delivery' && !location && <p className="checkout-note">Selecciona un punto en el mapa para continuar.</p>}
     <p className="checkout-note">Revisa tu pedido antes de enviarlo</p>
   </div>;
+
 }

@@ -33,4 +33,5 @@ export function buildWhatsappMessage({ cart, quote, mode, payment, location }) {
         '',
         '🙏 Por favor, confirma disponibilidad. ¡Gracias!'
     ].join('\r\n');
+
 }
